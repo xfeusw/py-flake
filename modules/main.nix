@@ -35,9 +35,9 @@ let
 in
 {
   options = with lib; {
-    services.${manifest.name} = {
+    services.py-flake = {
       enable = mkEnableOption ''
-        ${manifest.description}
+        py-flake
       '';
 
       user = mkOption {
