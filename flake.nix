@@ -19,17 +19,31 @@
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } (
-      { ... }:
+      _:
       {
         systems = [
           "x86_64-linux"
-          "aarch64-linux"
-          "aarch64-darwin"
+          # "aarch64-linux"
+          # "aarch64-darwin"
         ];
 
-        imports = [
-          ./shell.nix
-        ];
+        # experimental-features = [
+        #   "nix-command"
+        #   "flakes"
+        #   "ca-derivations"
+        #   "auto-allocate-uids"
+        #   "pipe-operators"
+        # ];
+
+        flake.nixosModules = import ./modules;
+
+        perSystem =
+          { pkgs, ... }:
+          {
+            formatter = pkgs.alejandra;
+
+            packages = import ./packages;
+          };
       }
     );
 }
