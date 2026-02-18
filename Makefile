@@ -8,10 +8,6 @@ check: clean
 	uv run ruff check .
 	uv run mypy --strict --explicit-package-bases .
 
-test: clean
-	uv run pytest -s -vv --cov=src --cov-report=term-missing \
-			--cov-report=html
-
 clean:
 	py3clean . && rm -rf htmlcov __pycache__ .mypy_cache .ruff_cache .coverage.*
 
