@@ -1,14 +1,10 @@
 {
   config,
-  pkgs,
+  lib,
   ...
 }:
 let
-  inherit (pkgs) lib;
-
-  manifest = lib.importTOML ../pyproject.toml;
-
-  cfg = config.services."${manifest.name}";
+  cfg = config.services.main;
 
   service = lib.mkIf cfg.enable {
     users.users.${cfg.user} = {
@@ -19,8 +15,8 @@ let
 
     users.groups.${cfg.group} = { };
 
-    systemd.services."${manifest.name}" = {
-      description = "${manifest.description}";
+    systemd.services.main = {
+      description = "py-flake";
 
       environment = {
         # Env variables

@@ -11,6 +11,28 @@
 
     git-hooks.url = "github:cachix/git-hooks.nix";
     git-hooks.inputs.nixpkgs.follows = "nixpkgs";
+
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs = {
+        pyproject-nix.follows = "pyproject-nix";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs = {
+        pyproject-nix.follows = "pyproject-nix";
+        uv2nix.follows = "uv2nix";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
   };
 
   outputs =
@@ -18,32 +40,29 @@
       flake-parts,
       ...
     }@inputs:
-    flake-parts.lib.mkFlake { inherit inputs; } (
-      _:
-      {
-        systems = [
-          "x86_64-linux"
-          # "aarch64-linux"
-          # "aarch64-darwin"
-        ];
+    flake-parts.lib.mkFlake { inherit inputs; } (_: {
+      systems = [
+        "x86_64-linux"
+        # "aarch64-linux"
+        # "aarch64-darwin"
+      ];
 
-        # experimental-features = [
-        #   "nix-command"
-        #   "flakes"
-        #   "ca-derivations"
-        #   "auto-allocate-uids"
-        #   "pipe-operators"
-        # ];
+      # experimental-features = [
+      #   "nix-command"
+      #   "flakes"
+      #   "ca-derivations"
+      #   "auto-allocate-uids"
+      #   "pipe-operators"
+      # ];
 
-        flake.nixosModules = import ./modules;
+      flake.nixosModules = import ./modules;
 
-        perSystem =
-          { pkgs, ... }:
-          {
-            formatter = pkgs.alejandra;
+      perSystem =
+        { pkgs, ... }:
+        {
+          formatter = pkgs.alejandra;
 
-            packages = import ./packages;
-          };
-      }
-    );
+          packages = import ./packages { inherit pkgs inputs; };
+        };
+    });
 }

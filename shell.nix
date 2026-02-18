@@ -60,13 +60,8 @@
         ];
 
         packages = with pkgs; [
-          uv
           python313
         ];
-
-        env = {
-          UV_PYTHON_PREFERENCE = "only-managed";
-        };
 
         LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (
           with pkgs;

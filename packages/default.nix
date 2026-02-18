@@ -1,3 +1,4 @@
+{ pkgs, inputs, ... }:
 {
-  main = import ./main.nix;
+  main = pkgs.callPackage ./main.nix { inherit inputs; };
 }
