@@ -4,31 +4,13 @@
   ...
 }:
 let
-  cfg = config.services.main;
+  cfg = config.services.py-flake;
 
   service = lib.mkIf cfg.enable {
-    users.users.${cfg.user} = {
-      description = "py-flake user";
-      isSystemUser = true;
-      inherit (cfg) group;
-    };
-
-    users.groups.${cfg.group} = { };
-
-    systemd.services.main = {
+    systemd.services.py-flake = {
       description = "py-flake";
-
-      environment = {
-        # Env variables
-      };
-
-      serviceConfig = {
-        User = cfg.user;
-        Group = cfg.group;
-        Restart = "always";
-        ExecStart = "${lib.getExe cfg.package}";
-        StateDirectory = cfg.user;
-      };
+      script = "$out/bin/my-script";
+      wantedBy = [ "multi-user.target" ];
     };
   };
 
@@ -39,26 +21,6 @@ in
       enable = mkEnableOption ''
         py-flake
       '';
-
-      user = mkOption {
-        type = types.str;
-        default = "py-flake";
-        description = "User for running system + accessing keys";
-      };
-
-      group = mkOption {
-        type = types.str;
-        default = "py-flake";
-        description = "Group for running system + accessing keys";
-      };
-
-      package = mkOption {
-        type = types.package;
-        default = main;
-        description = ''
-          Packaged main script
-        '';
-      };
     };
   };
 
