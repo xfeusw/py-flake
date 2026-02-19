@@ -38,6 +38,7 @@
   outputs =
     {
       flake-parts,
+      self,
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } (_: {
@@ -55,7 +56,7 @@
       #   "pipe-operators"
       # ];
 
-      flake.nixosModules = import ./modules;
+      flake.nixosModules = import ./modules self;
 
       perSystem =
         { pkgs, ... }:

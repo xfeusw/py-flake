@@ -1,3 +1,3 @@
-{
-  main = import ./main.nix;
+flake: {
+  main = import ./main.nix flake;
 }
